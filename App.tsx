@@ -48,6 +48,14 @@ const App = () => {
             >
                 Contact
             </a>
+            <a
+                href="/Vikas-Kumar-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition-colors"
+            >
+                Resume
+            </a>
           </div>
         </div>
       </nav>

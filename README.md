@@ -1,86 +1,43 @@
+# Vikas Kumar — Interactive Portfolio
 
-# 🎭 Playwright Automation Showcase
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-brightgreen?style=for-the-badge)](https://vikas-ineractive-portfolio.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/vikas-automates)
+[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail)](mailto:vkvikaskumar447@gmail.com)
 
-[![Playwright Tests](https://img.shields.io/badge/build-passing-brightgreen)]()
-[![Jenkins](https://img.shields.io/badge/Jenkins-Build-red)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]()
+A single-page interactive portfolio for **Vikas Kumar**, Senior QA Automation Analyst | DevOps & CI/CD Specialist. Built as a "cyberdeck"-themed resume experience — animated sections, a skill radar chart, and a walkthrough of an AI-agent-orchestrated QA/SDLC workflow.
 
-> **A production-grade test automation framework designed to validate the modern web experience of this portfolio.**
+## Sections
 
-## 🚀 Project Mission
+- **Hero** — role summary and quick links (LinkedIn, resume, contact)
+- **Expertise & Highlights** — bento-grid summary of core strengths
+- **Automation Showcase** — a live representation of a Playwright/POM-based test automation framework
+- **AI-Native Delivery** — the agent-orchestrated SDLC workflow (story breakdown → dev → test) currently being piloted
+- **Certifications & Achievements**
+- **Professional Journey** — full experience timeline
 
-This repository demonstrates a **robust, scalable, and maintainable** test automation architecture. It implements industry best practices used in enterprise environments to validate mission-critical applications.
+## Tech Stack
 
-It specifically targets the **Vikas Kumar Portfolio**, verifying:
-*   **UX/UI Integrity**: Smooth scrolling, responsive layouts, and animations.
-*   **Functional Criticality**: Contact links, navigation flows, and data visualization rendering.
-*   **Content Accuracy**: Resume data validation against source of truth.
+- **React 19** + **TypeScript**
+- **Vite** for build tooling
+- **Tailwind CSS** for styling
+- **Framer Motion** for scroll/entrance animations
+- **Recharts** for the skill radar chart
 
-## ♾️ Multi-CI Support (Jenkins & GitHub Actions)
+## Development
 
-This framework is **CI-Agnostic**, demonstrating versatility in DevOps environments:
-
-### 1. GitHub Actions (Cloud Native)
-*   Automatically triggers on PRs and merges.
-*   Parallel execution across Chromium, Firefox, and WebKit.
-*   Deploys Allure reports to GitHub Pages.
-
-### 2. Jenkins (Enterprise Standard)
-*   Includes a `Jenkinsfile` for Declarative Pipelines.
-*   Uses **Docker Agents** to ensure a consistent execution environment.
-*   Integrates with the **Allure Plugin** for historical trend analysis.
-
-## 🛠️ Tech Stack & Architecture
-
-Built with a focus on **Page Object Model (POM)** and **Type Safety**.
-
-| Category | Technology | Usage |
-|----------|------------|-------|
-| **Core** | **Playwright** | End-to-end testing engine |
-| **Language** | **TypeScript** | Type-safe implementation |
-| **CI/CD** | **Jenkins & GH Actions** | Automated pipeline execution |
-| **Reporting** | **Allure** | Historical trend analysis & rich reporting |
-
-## 📂 Project Structure
-
-The project follows a modular structure to ensure maintainability:
-
-```sh
-playwright-automation-showcase/
-├── 📁 tests/              # Test specifications (The "What")
-│   ├── portfolio.spec.ts  # Functional validation of the portfolio
-│   └── navigation.spec.ts # UX & Routing validation
-├── 📁 pages/              # Page Object Models (The "How")
-│   └── PortfolioPage.ts   # Encapsulated locators & actions
-├── 📁 utils/              # Shared Utilities
-│   ├── testData.ts        # Single source of truth for test data
-│   └── helpers.ts         # Custom assertions & error handling
-├── 📄 Jenkinsfile         # Enterprise CI Pipeline Config
-└── 📁 .github/workflows/  # Cloud CI Pipeline Config
-```
-
-## ⚡ Getting Started
-
-### Prerequisites
-*   Node.js 18+
-*   npm
-
-### Installation
 ```bash
-git clone https://github.com/vkvikaskumar/playwright-showcase.git
-cd playwright-showcase
 npm install
-npx playwright install --with-deps
+npm run dev       # local dev server
+npm run build     # production build to ./dist
+npm run preview   # preview the production build
 ```
 
-### Running Tests
-```bash
-# Run all tests in headless mode
-npx playwright test
+## Deployment
 
-# Run with UI Mode (Interactive)
-npx playwright test --ui
-```
+The site auto-deploys from `main`:
+- **GitHub Actions** (`.github/workflows/static.yml`) builds and publishes to **GitHub Pages** on every push to `main`.
+- The production build is also deployed to **Vercel**.
 
----
-*Built with ❤️ by Vikas Kumar*
+## Content
+
+All resume/profile content lives in [`data.ts`](./data.ts) as a single typed source of truth (`ResumeData`), consumed by the components in [`components/`](./components).
