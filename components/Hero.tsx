@@ -15,7 +15,7 @@ export const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
-          <span className="inline-block py-1 px-3 rounded-full border border-primary/40 bg-black/60 text-sm font-medium text-white mb-6 backdrop-blur-md">
+          <span className="inline-block py-1 px-3 rounded-full border border-primary/40 bg-black text-sm font-medium text-white mb-6 backdrop-blur-md">
             QA Automation Analyst · AI-Assisted Testing
           </span>
         </motion.div>
