@@ -74,6 +74,21 @@ test.describe('Portfolio', () => {
   test('has no serious or critical accessibility violations (WCAG 2.1 AA)', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    // Entrance animations fade content in. Scan only once everything on screen
+    // has finished fading, or axe measures contrast against half-faded text.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            Array.from(document.querySelectorAll<HTMLElement>('#main *')).filter((el) => {
+              const r = el.getBoundingClientRect();
+              const onScreen = r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+              // Only animation-driven (inline) opacity; static opacity classes are deliberate.
+              return onScreen && el.style.opacity !== '' && Number(el.style.opacity) < 1;
+            }).length,
+        ),
+      )
+      .toBe(0);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
