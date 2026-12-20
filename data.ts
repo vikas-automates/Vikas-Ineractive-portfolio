@@ -6,7 +6,7 @@ export const RESUME: ResumeData = {
     role: "QA Automation Analyst | AI-Assisted Testing & CI/CD",
     location: "London, ON (Open to Remote)",
     email: "vkvikaskumar447@gmail.com",
-    summary: "QA Automation Analyst with 8+ years in software testing. I build test automation with Playwright, TypeScript and Selenium, and the AI-assisted workflows around it: agents that help design, write, run and triage tests, with a person reviewing their output before it counts. Shortened the testing cycle by 70–75%, cut CI pipeline code by 62% across 5 repositories, and improved team efficiency by 35%."
+    summary: "QA Automation Analyst with 8+ years in software testing. I build test automation with Playwright, TypeScript and Selenium, and the AI-assisted workflows around it: agents that help design, write, run and triage tests, with a person reviewing their output before it counts. Shortened the testing cycle by 70–75%, cut CI pipeline code by 62%, and improved team efficiency by 35%."
   },
   skills: [
     { name: "Test automation", items: ["Playwright", "Selenium", "Cucumber / Serenity BDD", "API testing (Postman, REST, SOAP)"] },
@@ -50,17 +50,16 @@ export const RESUME: ResumeData = {
       role: "QA Automation Analyst",
       location: "London, ON (Remote)",
       period: "March 2022 – Present",
-      tech: ["Playwright", "TypeScript", "Serenity BDD", "Cucumber", "Selenium", "Java", "Docker", "AWS", "GitLab CI", "Jenkins", "SQL", "Claude", "GitHub Copilot"],
+      tech: ["Playwright", "TypeScript", "Serenity BDD", "Cucumber", "Selenium", "Java", "Docker", "AWS", "GitLab CI", "Jenkins", "SQL", "AI coding assistants"],
       details: [
-        "Build and maintain test automation frameworks (Playwright, TypeScript, Serenity BDD, Cucumber) covering 500+ scenarios for automotive intelligence products.",
-        "Work in an AI-first delivery workflow where agents help design tests, generate automation code, run suites and triage failures. I review what the agents produce and verify findings before they become defects.",
-        "Shortened the testing cycle by 70–75% with AI-assisted test design, scripting and triage.",
-        "Consolidated CI pipelines across 5 repositories, cutting pipeline code by 62%.",
-        "Use Claude and GitHub Copilot to speed up automation scripting, reaching up to 3x faster test development.",
-        "Maintain GitLab CI/CD pipelines with Docker and AWS, and improved team efficiency by 35% through process changes tracked with JIRA metrics.",
-        "Presented \"Practical prompting for testers\" as part of an internal, organization-wide AI training program.",
-        "Help 2–3 QA teammates adopt AI tools in their day-to-day testing.",
-        "Validate data with SQL against MS SQL Server and NoSQL stores.",
+        "Build and maintain test automation frameworks (Playwright, TypeScript, Serenity BDD, Cucumber) covering 500+ scenarios for B2B web products.",
+        "Use AI agents across testing work, from test design and scripting to running suites and triaging failures, and review their output before it counts.",
+        "Shortened the testing cycle by 70–75% using AI-assisted testing.",
+        "Simplified CI pipelines across several repositories, cutting pipeline code by 62%.",
+        "Use AI coding assistants to speed up automation scripting, reaching up to 3x faster test development.",
+        "Maintain CI/CD pipelines with Docker and cloud infrastructure, and improved team efficiency by 35% through process improvements.",
+        "Share AI-assisted testing practices with QA colleagues, through internal knowledge sessions and one-to-one help.",
+        "Validate data with SQL across relational and NoSQL databases.",
         "Started on Selenium, Java, Maven and Jenkins, covering integration, system and acceptance testing for B2B web applications and triaging defects from UAT, regression and smoke runs."
       ]
     },
@@ -138,8 +137,8 @@ export const RESUME: ResumeData = {
   ],
   // The first four are featured in the highlights grid; all appear under Key Achievements.
   achievements: [
-    { title: "Shorter Testing Cycle", figure: "70–75%", description: "Shortened the testing cycle by 70–75% with AI-assisted test design, scripting and triage." },
-    { title: "Leaner Pipelines", figure: "62%", description: "Cut CI pipeline code by 62% across 5 repositories." },
+    { title: "Shorter Testing Cycle", figure: "70–75%", description: "Shortened the testing cycle by 70–75% using AI-assisted testing." },
+    { title: "Leaner Pipelines", figure: "62%", description: "Cut CI pipeline code by 62% across several repositories." },
     { title: "Velocity Increase", figure: "3X", description: "3X faster test development with AI." },
     { title: "Efficiency Boost", figure: "35%", description: "Improved team efficiency by 35%." },
     { title: "Regression Cut", figure: "60%", description: "Reduced regression testing time by 60%." },
