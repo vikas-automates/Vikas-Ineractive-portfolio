@@ -138,7 +138,7 @@ const App = () => {
             >
               <h2 className="text-3xl md:text-5xl font-bold mb-4">Professional Journey.</h2>
               <p className="text-xl text-text-secondary max-w-2xl">
-                Eight years of QA across automotive, financial services and manufacturing.
+                8+ years of QA across automotive, financial services and manufacturing.
               </p>
             </motion.div>
             <ExperienceLog />

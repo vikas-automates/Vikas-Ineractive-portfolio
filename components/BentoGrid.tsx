@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Zap, Layers, GitBranch, Award } from 'lucide-react';
+import { Cpu, Zap, Layers, GitBranch, Award, Timer } from 'lucide-react';
 import { RESUME } from '../data';
 
 const icons: Record<string, React.ReactNode> = {
+  'Shorter Testing Cycle': <Timer size={24} className="text-primary" />,
+  'Leaner Pipelines': <GitBranch size={24} className="text-green-400" />,
   'Efficiency Boost': <Zap size={24} className="text-yellow-400" />,
-  'Velocity Increase': <Cpu size={24} className="text-primary" />,
+  'Velocity Increase': <Cpu size={24} className="text-purple-400" />,
   'Regression Cut': <Layers size={24} className="text-green-400" />,
   'Test Migration': <GitBranch size={24} className="text-purple-400" />,
 };
@@ -69,7 +71,7 @@ export const BentoGrid = () => {
       </motion.div>
 
       {/* Stats Cards */}
-      {RESUME.achievements.map((ach) => (
+      {RESUME.achievements.slice(0, 4).map((ach) => (
         <motion.div
           key={ach.title}
           className="relative glass-panel rounded-3xl p-6 flex flex-col justify-between group overflow-hidden"
@@ -81,8 +83,7 @@ export const BentoGrid = () => {
           </div>
           <div className="mt-8">
             <h4 className="text-3xl font-bold text-white mb-2 tracking-tight">
-              {/* Pull the headline figure ("35%", "3X", "200+") out of the description. */}
-              {ach.description.match(/\d+(?:%|X|\+)/i)?.[0] ?? 'Key'}
+              {ach.figure}
             </h4>
             <div className="text-sm font-medium text-text-secondary uppercase tracking-wider">{ach.title}</div>
             {/* Always visible: hover-only text is invisible on touch screens and to keyboard users. */}

@@ -14,6 +14,8 @@ export interface SkillGroup {
 
 export interface Achievement {
   title: string;
+  /** Headline figure shown large, e.g. "70–75%". Set explicitly so ranges read correctly. */
+  figure: string;
   description: string;
 }
 
