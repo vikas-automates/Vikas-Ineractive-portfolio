@@ -13,24 +13,33 @@ const SIZES = [
 // Scroll the whole page so scroll-triggered fade-ins run, then return to the top
 // and wait until nothing on the page is mid-fade.
 async function revealEverything(page: Page) {
-  await page.evaluate(async () => {
-    const step = window.innerHeight * 0.8;
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 120));
-    }
-    window.scrollTo(0, 0);
+  // The window itself must be the page's scroller; if it isn't, nothing below scrolls.
+  const scrolls = await page.evaluate(() => {
+    window.scrollTo({ top: 200, behavior: 'instant' });
+    const moved = window.scrollY > 0;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return moved;
   });
+  expect(scrolls, 'the window does not scroll').toBe(true);
+
+  await page.evaluate(async () => {
+    const step = window.innerHeight * 0.6;
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  // List anything still faded so a failure says exactly what never appeared.
   await expect
     .poll(() =>
-      page.evaluate(
-        () =>
-          Array.from(document.querySelectorAll<HTMLElement>('#main *')).filter(
-            (el) => el.style.opacity !== '' && Number(el.style.opacity) < 1,
-          ).length,
+      page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLElement>('#main *'))
+          .filter((el) => el.style.opacity !== '' && Number(el.style.opacity) < 1 && el.getBoundingClientRect().height > 0)
+          .map((el) => `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 30)}" opacity ${el.style.opacity}`),
       ),
     )
-    .toBe(0);
+    .toEqual([]);
 }
 
 for (const size of SIZES) {
