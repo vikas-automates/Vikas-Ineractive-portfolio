@@ -58,6 +58,7 @@ export const RESUME: ResumeData = {
         "Consolidated CI pipelines across 5 repositories, cutting pipeline code by 62%.",
         "Use Claude and GitHub Copilot to speed up automation scripting, reaching up to 3x faster test development.",
         "Maintain GitLab CI/CD pipelines with Docker and AWS, and improved team efficiency by 35% through process changes tracked with JIRA metrics.",
+        "Presented \"Practical prompting for testers\" as part of an internal, organization-wide AI training program.",
         "Help 2–3 QA teammates adopt AI tools in their day-to-day testing.",
         "Validate data with SQL against MS SQL Server and NoSQL stores.",
         "Started on Selenium, Java, Maven and Jenkins, covering integration, system and acceptance testing for B2B web applications and triaging defects from UAT, regression and smoke runs."
