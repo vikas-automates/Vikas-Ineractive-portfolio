@@ -13,8 +13,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /responsive\.spec\.ts/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /responsive\.spec\.ts/ },
+    // Layout checks and screenshots at six standard screen sizes.
+    { name: 'screen-sizes', use: { ...devices['Desktop Chrome'] }, testMatch: /responsive\.spec\.ts/ },
   ],
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',

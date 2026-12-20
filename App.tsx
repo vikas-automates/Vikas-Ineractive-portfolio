@@ -37,21 +37,22 @@ const App = () => {
 
       {/* Navigation (Simple Sticky) */}
       <nav aria-label="Main" className="fixed top-0 w-full z-40 glass-panel border-b-0 border-white/10">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="font-semibold text-lg tracking-tight">Vikas Kumar</div>
-          <div className="flex gap-4 sm:gap-6 items-center">
-            <a href="#projects" className="text-sm font-medium text-text-secondary hover:text-white transition-colors">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex justify-end sm:justify-between items-center">
+          {/* The hero already shows the name in large type, so phones drop it here to fit the links. */}
+          <div className="hidden sm:block font-semibold text-lg tracking-tight">Vikas Kumar</div>
+          <div className="flex gap-2 sm:gap-4 items-center">
+            <a href="#projects" className="inline-block px-2 py-2 text-sm font-medium text-text-secondary hover:text-white transition-colors">
                 Projects
             </a>
-            <a href="#ai-workflow" className="text-sm font-medium text-text-secondary hover:text-white transition-colors">
+            <a href="#ai-workflow" className="inline-block px-2 py-2 text-sm font-medium text-text-secondary hover:text-white transition-colors">
                 AI Workflow
             </a>
-            <a href="#experience" className="hidden sm:inline text-sm font-medium text-text-secondary hover:text-white transition-colors">
+            <a href="#experience" className="hidden sm:inline-block px-2 py-2 text-sm font-medium text-text-secondary hover:text-white transition-colors">
                 Experience
             </a>
             <a
                 href="mailto:vkvikaskumar447@gmail.com"
-                className="text-sm font-medium text-text-secondary hover:text-white transition-colors"
+                className="inline-block px-2 py-2 text-sm font-medium text-text-secondary hover:text-white transition-colors"
             >
                 Contact
             </a>
