@@ -6,7 +6,7 @@ export const RESUME: ResumeData = {
     role: "QA Automation Analyst | AI-Assisted Testing & CI/CD",
     location: "London, ON (Open to Remote)",
     email: "vkvikaskumar447@gmail.com",
-    summary: "QA Automation Analyst with 8+ years in software testing. I build test automation with Playwright, TypeScript and Selenium, and the AI-assisted workflows around it: agents that help design, write, run and triage tests, with a person reviewing their output before it counts. Shortened the testing cycle by 70–75%, cut CI pipeline code by 62%, and improved team efficiency by 35%."
+    summary: "QA Automation Analyst with 8+ years in software testing. As an individual contributor, I drive test automation and shape how the QA process is designed: frameworks, CI pipelines, and AI-assisted workflows where agents help design, write, run and triage tests, with a person reviewing their output before it counts. Shortened the testing cycle by 70–75%, cut CI pipeline code by 62%, and improved team efficiency by 35%."
   },
   skills: [
     { name: "Test automation", items: ["Playwright", "Selenium", "Cucumber / Serenity BDD", "API testing (Postman, REST, SOAP)"] },
@@ -52,7 +52,8 @@ export const RESUME: ResumeData = {
       period: "March 2022 – Present",
       tech: ["Playwright", "TypeScript", "Serenity BDD", "Cucumber", "Selenium", "Java", "Docker", "AWS", "GitLab CI", "Jenkins", "SQL", "AI coding assistants"],
       details: [
-        "Build and maintain test automation frameworks (Playwright, TypeScript, Serenity BDD, Cucumber) covering 500+ scenarios for B2B web products.",
+        "Own the design and upkeep of test automation frameworks (Playwright, TypeScript, Serenity BDD, Cucumber) covering 500+ scenarios for B2B web products.",
+        "Drive architectural decisions for the QA process as a whole: test strategy, framework structure, and where automation and AI fit.",
         "Use AI agents across testing work, from test design and scripting to running suites and triaging failures, and review their output before it counts.",
         "Shortened the testing cycle by 70–75% using AI-assisted testing.",
         "Simplified CI pipelines across several repositories, cutting pipeline code by 62%.",

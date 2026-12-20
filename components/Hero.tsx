@@ -35,7 +35,7 @@ export const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          I build test automation and the AI agent workflows around it, with a person checking every result.
+          I drive test automation and shape how QA works, with AI agents in the loop and a person checking every result.
         </motion.p>
         
         <motion.div
