@@ -1,17 +1,12 @@
 import React from 'react';
 import { RESUME } from '../data';
-import { motion } from 'framer-motion';
 
 export const ExperienceLog = () => {
   return (
     <div className="relative border-l border-white/10 ml-4 md:ml-0 space-y-16">
       {RESUME.experience.map((job, idx) => (
-        <motion.div
+        <div
           key={idx}
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: idx * 0.1 }}
           className="relative pl-8 md:pl-16"
         >
           {/* Timeline Dot */}
@@ -48,7 +43,7 @@ export const ExperienceLog = () => {
               </span>
             ))}
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

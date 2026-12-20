@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Github } from 'lucide-react';
 import { RESUME } from '../data';
 
@@ -7,12 +6,8 @@ export const Projects = () => {
   return (
     <div className="space-y-10">
       {RESUME.projects.map((project, idx) => (
-        <motion.article
+        <article
           key={project.name}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: idx * 0.1 }}
           className="glass-panel rounded-3xl p-6 md:p-10 grid gap-8 md:grid-cols-5"
         >
           <div className={project.image ? 'md:col-span-3' : 'md:col-span-5'}>
@@ -63,7 +58,7 @@ export const Projects = () => {
               />
             </div>
           )}
-        </motion.article>
+        </article>
       ))}
     </div>
   );

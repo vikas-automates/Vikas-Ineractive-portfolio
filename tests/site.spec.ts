@@ -32,7 +32,7 @@ test.describe('Portfolio', () => {
     expect(csp).toContain("object-src 'none'");
   });
 
-  test('main nav links move to their sections', async ({ page, isMobile }) => {
+  test('main nav links move to their sections', async ({ page }) => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Main' });
 
@@ -42,10 +42,29 @@ test.describe('Portfolio', () => {
     await nav.getByRole('link', { name: 'AI Workflow' }).click();
     await expect(page.locator('#ai-workflow')).toBeInViewport();
 
-    if (!isMobile) {
-      await nav.getByRole('link', { name: 'Experience' }).click();
-      await expect(page.locator('#experience')).toBeInViewport();
-    }
+    // Experience is in the nav on phones too.
+    await nav.getByRole('link', { name: 'Experience' }).click();
+    await expect(page.locator('#experience')).toBeInViewport();
+  });
+
+  test('a shared section link opens at that section', async ({ page }) => {
+    await page.goto('/#experience');
+    await expect(page.locator('#experience')).toBeInViewport();
+  });
+
+  test('sections are visible without scrolling them into view first', async ({ page }) => {
+    // Content below the fold must not sit at opacity 0 waiting for a scroll
+    // event; full-page captures and fast scrollers should see it.
+    await page.goto('/');
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Array.from(document.querySelectorAll<HTMLElement>('section *')).filter(
+            (el) => el.style.opacity !== '' && Number(el.style.opacity) < 1,
+          ).length,
+        ),
+      )
+      .toBe(0);
   });
 
   test('skip link is the first tab stop and jumps to main content', async ({ page, isMobile }) => {

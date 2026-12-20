@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { FileText, Bot, Users, ShieldCheck, Search, Bug } from 'lucide-react';
 
 interface Stage {
@@ -54,12 +53,8 @@ export const AIWorkflow = () => {
 
       <div className="relative border-l border-white/10 ml-4 md:ml-0 space-y-10">
         {STAGES.map((stage, idx) => (
-          <motion.div
+          <div
             key={stage.title}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: idx * 0.08 }}
             className="relative pl-8 md:pl-12"
           >
             <div aria-hidden="true" className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-black" />
@@ -73,7 +68,7 @@ export const AIWorkflow = () => {
                 <p className="text-text-secondary leading-relaxed">{stage.description}</p>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

@@ -90,7 +90,7 @@ for (const size of SIZES) {
       for (const link of await links.all()) {
         if (await link.isVisible()) boxes.push((await link.boundingBox())!);
       }
-      expect(boxes.length).toBeGreaterThanOrEqual(3);
+      expect(boxes.length).toBeGreaterThanOrEqual(4);
       // No two nav links overlap.
       for (let i = 0; i < boxes.length; i++) {
         for (let j = i + 1; j < boxes.length; j++) {
