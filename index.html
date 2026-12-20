@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vikas Kumar | Senior QA Automation Analyst</title>
-    <meta name="description" content="Portfolio of Vikas Kumar, Senior QA Automation Analyst & DevOps Specialist. Expert in Playwright, Selenium, and CI/CD pipelines.">
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Vikas Kumar | QA Automation Analyst · AI-Assisted Testing</title>
+    <meta name="description" content="Portfolio of Vikas Kumar, QA Automation Analyst building Playwright test automation and AI-assisted testing workflows.">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vikas Kumar | QA Automation Analyst · AI-Assisted Testing" />
+    <meta property="og:description" content="Driving test automation and QA process design, with AI agents in the loop and a person checking every result." />
+    <meta name="twitter:card" content="summary" />
     
     <!-- Critical CSS for immediate paint (prevents white flash) -->
     <style>
@@ -14,8 +21,13 @@
         font-family: 'Inter', sans-serif;
         margin: 0;
         padding: 0;
-        width: 100%;
-        height: 100%;
+      }
+
+      /* Only body sets overflow, so it passes to the viewport and the window
+         scrolls. Setting it on both html and body made body a separate scroll
+         box, which breaks window scrolling, scroll restoration and
+         scroll-triggered animations. */
+      body {
         overflow-x: hidden;
       }
       
@@ -45,20 +57,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
-    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
-    "recharts": "https://aistudiocdn.com/recharts@^3.5.0"
-  }
-}
-</script>
-</head>
+  </head>
   <body>
+    <noscript>This site needs JavaScript. You can also find Vikas on LinkedIn: https://www.linkedin.com/in/vikas-automates/</noscript>
     <div id="root"></div>
     <!-- CRITICAL: Entry point for the application -->
     <script type="module" src="./index.tsx"></script>

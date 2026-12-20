@@ -3,48 +3,65 @@ import { ResumeData } from './types';
 export const RESUME: ResumeData = {
   personal: {
     name: "VIKAS KUMAR",
-    role: "Senior QA Automation Analyst | DevOps & CI/CD Specialist",
+    role: "QA Automation Analyst | AI-Assisted Testing & CI/CD",
     location: "London, ON (Open to Remote)",
-    phone: "+1 226-978-9697",
     email: "vkvikaskumar447@gmail.com",
-    summary: "Senior QA Automation Analyst with 8 years of experience architecting scalable test automation frameworks and implementing DevOps-enabled CI/CD pipelines. Proven track record of improving team efficiency by 35% and reducing regression testing cycles by 60%. Expert in Playwright, Selenium, Cucumber BDD, GitLab CI, Docker, and AWS. Currently expanding expertise in DevOps engineering and AI-augmented testing."
+    summary: "QA Automation Analyst with 8+ years in software testing. As an individual contributor, I drive test automation and shape how the QA process is designed: frameworks, CI pipelines, and AI-assisted workflows where agents help design, write, run and triage tests, with a person reviewing their output before it counts. Shortened the testing cycle by 70–75%, cut CI pipeline code by 62%, and improved team efficiency by 35%."
   },
   skills: [
-    { name: "Automation (Playwright/Selenium)", level: 95, fullMark: 100 },
-    { name: "DevOps (GitLab/Docker/AWS)", level: 85, fullMark: 100 },
-    { name: "Languages (Java/TS/Python)", level: 90, fullMark: 100 },
-    { name: "API Testing (Postman/REST)", level: 90, fullMark: 100 },
-    { name: "Databases (SQL/NoSQL)", level: 80, fullMark: 100 },
-    { name: "AI Agent Orchestration (MCP/Copilot/Claude)", level: 90, fullMark: 100 },
+    { name: "Test automation", items: ["Playwright", "Selenium", "Cucumber / Serenity BDD", "API testing (Postman, REST, SOAP)"] },
+    { name: "Languages", items: ["TypeScript", "Java", "Python", "SQL"] },
+    { name: "CI/CD & cloud", items: ["GitLab CI", "Jenkins", "GitHub Actions", "Docker", "AWS"] },
+    { name: "AI tooling", items: ["Claude Code", "Model Context Protocol (MCP)", "GitHub Copilot", "Agent workflows"] },
+  ],
+  projects: [
+    {
+      name: "Sketchpad MCP",
+      summary: "An MCP server that gives AI chats a whiteboard. You sketch a system design, the AI receives it as structured components and connections instead of a blurry image, and draws its feedback back onto your sketch.",
+      highlights: [
+        "Turns freehand drawings, including finger-drawn ones on a phone, into components, boundaries and connections, plus a Mermaid version.",
+        "Renders inside the chat in clients that support MCP Apps, and falls back to a browser page for terminal clients like Claude Code.",
+        "Lets the AI draw full diagrams itself, auto-laid-out with ELK, with layout warnings and a PNG preview.",
+        "Tested in CI with Vitest plus Playwright end-to-end runs on desktop, mobile and the hosted Cloudflare Worker.",
+      ],
+      tech: ["TypeScript", "MCP SDK", "React", "Excalidraw", "ELK", "Vitest", "Playwright", "Cloudflare Workers"],
+      repoUrl: "https://github.com/vikas-automates/sketchpad-mcp",
+      image: {
+        src: "./projects/sketchpad-mcp.webp",
+        alt: "A hand-drawn chat backend diagram, and below it the same diagram with the AI's feedback: a sticky note asking where messages wait when the receiver is offline, and a suggested message store drawn in dashed purple.",
+      },
+    },
+    {
+      name: "This portfolio's quality gates",
+      summary: "The site you're reading runs through the same checks I'd put on a production app before any change goes live.",
+      highlights: [
+        "Every pull request runs a dependency audit, a type check and a production build.",
+        "A script scans the built files for anything that looks like an API key, because a static site has no server to hide secrets on.",
+        "Playwright tests run on desktop and mobile Chromium against the production build, with axe-core checks against WCAG 2.1 AA.",
+        "A Content-Security-Policy limits the page to its own scripts.",
+      ],
+      tech: ["Playwright", "axe-core", "GitHub Actions", "TypeScript", "Vite"],
+      repoUrl: "https://github.com/vikas-automates/Vikas-Ineractive-portfolio",
+    },
   ],
   experience: [
     {
-      company: "JD Power & Associates",
-      role: "Senior QA Automation Analyst",
+      company: "J.D. Power",
+      role: "QA Automation Analyst",
       location: "London, ON (Remote)",
-      period: "March 2025 – Present",
-      tech: ["Playwright", "TypeScript", "Serenity BDD", "Cucumber", "Docker", "AWS", "GitLab CI", "Claude", "GitHub Copilot"],
+      period: "March 2022 – Present",
+      tech: ["Playwright", "TypeScript", "Serenity BDD", "Cucumber", "Selenium", "Java", "Docker", "AWS", "GitLab CI", "Jenkins", "SQL", "AI coding assistants"],
       details: [
-        "Promoted to Senior QA Automation Analyst in recognition of technical leadership scaling automation, quality practices, and AI-native delivery.",
-        "Lead a team of 5 QA analysts in an Agile environment, architecting and maintaining scalable test automation frameworks (Playwright, TypeScript, Serenity BDD, Cucumber) covering 500+ scenarios for mission-critical automotive intelligence solutions.",
-        "Piloting an AI-native SDLC — an orchestrator-driven agent workflow spanning story breakdown, development, and testing, plus an AI-assisted exploratory testing loop that drafts verified bug tickets from agent-run functional tests.",
-        "Design and maintain GitLab CI/CD pipelines with Docker containerization and AWS integration; improved team efficiency by 35% through process optimization and JIRA metrics.",
-        "Leverage GitHub Copilot and Claude to accelerate automation scripting, achieving up to 3x velocity in test script development.",
-        "Perform complex database validation using SQL queries against MS SQL Server and NoSQL."
-      ]
-    },
-    {
-      company: "JD Power & Associates",
-      role: "QA Automation Analyst II",
-      location: "London, ON (Remote)",
-      period: "March 2022 – March 2025",
-      tech: ["Selenium", "Java", "Git", "Maven", "Jenkins", "SQL"],
-      details: [
-        "Contributed across the full software testing lifecycle — analysis, design, execution, and maintenance of test suites for B2B web applications.",
-        "Partnered with Delivery Unit stakeholders and Solution Analysts to review requirements, validate designs, and verify releases.",
-        "Developed and executed integration, system, and acceptance-level automated tests to verify requirements.",
-        "Investigated and triaged defects surfaced during UAT, regression, smoke, and integration testing; authored defect and summary reports.",
-        "Built automation using Git, Maven, and Jenkins-based CI, with working knowledge of service-oriented architecture and relational/non-relational database design."
+        "Own the design and upkeep of test automation frameworks (Playwright, TypeScript, Serenity BDD, Cucumber) covering 500+ scenarios for B2B web products.",
+        "Drive architectural decisions for the QA process as a whole: test strategy, framework structure, and where automation and AI fit.",
+        "Use AI agents across testing work, from test design and scripting to running suites and triaging failures, and review their output before it counts.",
+        "Shortened the testing cycle by 70–75% using AI-assisted testing.",
+        "Simplified CI pipelines across several repositories, cutting pipeline code by 62%.",
+        "Use AI coding assistants to speed up automation scripting, reaching up to 3x faster test development.",
+        "Maintain CI/CD pipelines with Docker and cloud infrastructure, and improved team efficiency by 35% through process improvements.",
+        "Share AI-assisted testing practices with QA colleagues, through internal knowledge sessions and one-to-one help.",
+        "Validate data with SQL across relational and NoSQL databases.",
+        "Started on Selenium, Java, Maven and Jenkins, covering integration, system and acceptance testing for B2B web applications and triaging defects from UAT, regression and smoke runs."
       ]
     },
     {
@@ -119,10 +136,13 @@ export const RESUME: ResumeData = {
         url: "https://credsverse.com/credentials/74ba4580-56c7-42a8-87e6-e0053fb19e62"
     }
   ],
+  // The first four are featured in the highlights grid; all appear under Key Achievements.
   achievements: [
-    { title: "Efficiency Boost", description: "Improved team efficiency by 35%." },
-    { title: "Velocity Increase", description: "3X test dev velocity with AI." },
-    { title: "Regression Cut", description: "Reduced regression time by 60%." },
-    { title: "Migration Lead", description: "Migrated 200+ tests to automation." }
+    { title: "Shorter Testing Cycle", figure: "70–75%", description: "Shortened the testing cycle by 70–75% using AI-assisted testing." },
+    { title: "Leaner Pipelines", figure: "62%", description: "Cut CI pipeline code by 62% across several repositories." },
+    { title: "Velocity Increase", figure: "3X", description: "3X faster test development with AI." },
+    { title: "Efficiency Boost", figure: "35%", description: "Improved team efficiency by 35%." },
+    { title: "Regression Cut", figure: "60%", description: "Reduced regression testing time by 60%." },
+    { title: "Test Migration", figure: "200+", description: "Migrated 200+ tests to automation." }
   ]
 };

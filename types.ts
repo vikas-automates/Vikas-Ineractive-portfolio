@@ -7,16 +7,16 @@ export interface Job {
   tech: string[];
 }
 
-export interface SkillCategory {
+export interface SkillGroup {
   name: string;
-  level: number; // 0-100
-  fullMark: number;
+  items: string[];
 }
 
 export interface Achievement {
   title: string;
+  /** Headline figure shown large, e.g. "70–75%". Set explicitly so ranges read correctly. */
+  figure: string;
   description: string;
-  icon?: string;
 }
 
 export interface Certification {
@@ -25,16 +25,25 @@ export interface Certification {
   url?: string;
 }
 
+export interface Project {
+  name: string;
+  summary: string;
+  highlights: string[];
+  tech: string[];
+  repoUrl: string;
+  image?: { src: string; alt: string };
+}
+
 export interface ResumeData {
   personal: {
     name: string;
     role: string;
     location: string;
-    phone: string;
     email: string;
     summary: string;
   };
-  skills: SkillCategory[];
+  skills: SkillGroup[];
+  projects: Project[];
   experience: Job[];
   education: {
     degree: string;

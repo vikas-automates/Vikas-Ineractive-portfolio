@@ -1,86 +1,55 @@
+# Vikas Kumar — Portfolio
 
-# 🎭 Playwright Automation Showcase
+Source for my personal portfolio site, published on GitHub Pages.
 
-[![Playwright Tests](https://img.shields.io/badge/build-passing-brightgreen)]()
-[![Jenkins](https://img.shields.io/badge/Jenkins-Build-red)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]()
+**Live site:** https://vikas-automates.github.io/Vikas-Ineractive-portfolio/
 
-> **A production-grade test automation framework designed to validate the modern web experience of this portfolio.**
+## Stack
 
-## 🚀 Project Mission
+| Area | Choice |
+|---|---|
+| UI | React 19, TypeScript, Tailwind CSS 3 |
+| Motion | Framer Motion |
+| Build | Vite 6 |
+| Tests | Playwright (desktop and mobile Chromium) with axe-core accessibility checks |
+| Hosting | GitHub Pages via GitHub Actions |
 
-This repository demonstrates a **robust, scalable, and maintainable** test automation architecture. It implements industry best practices used in enterprise environments to validate mission-critical applications.
+Content (experience, projects, skills, certifications, achievements) lives in [`data.ts`](./data.ts), so most updates are a one-file change.
 
-It specifically targets the **Vikas Kumar Portfolio**, verifying:
-*   **UX/UI Integrity**: Smooth scrolling, responsive layouts, and animations.
-*   **Functional Criticality**: Contact links, navigation flows, and data visualization rendering.
-*   **Content Accuracy**: Resume data validation against source of truth.
+## Run locally
 
-## ♾️ Multi-CI Support (Jenkins & GitHub Actions)
+Requires Node 22 or later.
 
-This framework is **CI-Agnostic**, demonstrating versatility in DevOps environments:
-
-### 1. GitHub Actions (Cloud Native)
-*   Automatically triggers on PRs and merges.
-*   Parallel execution across Chromium, Firefox, and WebKit.
-*   Deploys Allure reports to GitHub Pages.
-
-### 2. Jenkins (Enterprise Standard)
-*   Includes a `Jenkinsfile` for Declarative Pipelines.
-*   Uses **Docker Agents** to ensure a consistent execution environment.
-*   Integrates with the **Allure Plugin** for historical trend analysis.
-
-## 🛠️ Tech Stack & Architecture
-
-Built with a focus on **Page Object Model (POM)** and **Type Safety**.
-
-| Category | Technology | Usage |
-|----------|------------|-------|
-| **Core** | **Playwright** | End-to-end testing engine |
-| **Language** | **TypeScript** | Type-safe implementation |
-| **CI/CD** | **Jenkins & GH Actions** | Automated pipeline execution |
-| **Reporting** | **Allure** | Historical trend analysis & rich reporting |
-
-## 📂 Project Structure
-
-The project follows a modular structure to ensure maintainability:
-
-```sh
-playwright-automation-showcase/
-├── 📁 tests/              # Test specifications (The "What")
-│   ├── portfolio.spec.ts  # Functional validation of the portfolio
-│   └── navigation.spec.ts # UX & Routing validation
-├── 📁 pages/              # Page Object Models (The "How")
-│   └── PortfolioPage.ts   # Encapsulated locators & actions
-├── 📁 utils/              # Shared Utilities
-│   ├── testData.ts        # Single source of truth for test data
-│   └── helpers.ts         # Custom assertions & error handling
-├── 📄 Jenkinsfile         # Enterprise CI Pipeline Config
-└── 📁 .github/workflows/  # Cloud CI Pipeline Config
-```
-
-## ⚡ Getting Started
-
-### Prerequisites
-*   Node.js 18+
-*   npm
-
-### Installation
 ```bash
-git clone https://github.com/vkvikaskumar/playwright-showcase.git
-cd playwright-showcase
-npm install
-npx playwright install --with-deps
+npm ci
+npm run dev          # http://localhost:3000
 ```
 
-### Running Tests
+## Quality gates
+
+Every pull request runs [`ci.yml`](./.github/workflows/ci.yml):
+
+1. `npm audit --audit-level=high` fails on known high or critical vulnerabilities.
+2. `npm run typecheck` runs the TypeScript compiler with no emit.
+3. `npm run build` builds the production bundle.
+4. `npm run check:bundle` scans the built files for anything that looks like an API key or token. A static site has no server, so anything in `dist/` is public.
+5. `npm run test:e2e` runs Playwright against the production build. It covers page load with no console errors or CSP violations, navigation, the skip link, outbound links, horizontal overflow on mobile, and WCAG 2.1 AA checks with axe-core.
+
+Run the same checks locally:
+
 ```bash
-# Run all tests in headless mode
-npx playwright test
-
-# Run with UI Mode (Interactive)
-npx playwright test --ui
+npx playwright install chromium
+npm run typecheck && npm run build && npm run check:bundle && npm run test:e2e
 ```
 
----
-*Built with ❤️ by Vikas Kumar*
+Dependabot opens weekly PRs for npm packages and GitHub Actions.
+
+## Deployment
+
+Pushing to `main` runs [`static.yml`](./.github/workflows/static.yml), which builds, re-runs the secret scan and deploys `dist/` to GitHub Pages. Only the deploy job has Pages write permissions.
+
+## Security notes
+
+- No API keys or secrets belong in this repo or in the client bundle. If a feature ever needs an AI model or another paid API, the call has to go through a server-side function that holds the key, never through the browser.
+- The production build adds a Content-Security-Policy meta tag: scripts from this site only, no plugins, no form submissions, fonts from Google Fonts only. GitHub Pages can't send HTTP security headers, so this is the strongest option available on this host.
+- Personal contact details are limited to email and LinkedIn. The phone number is deliberately left out of the bundle.

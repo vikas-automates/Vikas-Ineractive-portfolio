@@ -15,7 +15,7 @@ export const ExperienceLog = () => {
           className="relative pl-8 md:pl-16"
         >
           {/* Timeline Dot */}
-          <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-black" />
+          <div aria-hidden="true" className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-black" />
 
           <div className="flex flex-col md:flex-row md:items-baseline md:justify-between mb-4">
             <h3 className="text-2xl font-semibold text-white">{job.role}</h3>
@@ -26,17 +26,17 @@ export const ExperienceLog = () => {
             {job.company} <span className="text-text-secondary font-normal">| {job.location}</span>
           </div>
 
-          <p className="text-text-secondary mb-6 leading-relaxed max-w-4xl">
-            {/* We take the first detail as a summary if needed, or just list them all cleanly */}
+          {/* A <ul> can't live inside a <p>; browsers split it and screen readers lose the list. */}
+          <div className="text-text-secondary mb-6 leading-relaxed max-w-4xl">
             <ul className="space-y-3">
               {job.details.map((detail, dIdx) => (
                 <li key={dIdx} className="flex items-start gap-3">
-                    <span className="block mt-2 w-1.5 h-1.5 rounded-full bg-white/20 flex-shrink-0"></span>
+                    <span aria-hidden="true" className="block mt-2 w-1.5 h-1.5 rounded-full bg-white/20 flex-shrink-0"></span>
                     <span>{detail}</span>
                 </li>
               ))}
             </ul>
-          </p>
+          </div>
 
           <div className="flex flex-wrap gap-2">
             {job.tech.map((t, tIdx) => (
