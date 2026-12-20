@@ -37,13 +37,12 @@ export const Certifications = () => {
                             href={cert.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Verify ${cert.name} credential (opens in a new tab)`}
                             className="group relative flex items-start gap-4 p-5 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer overflow-hidden"
                         >
                             <CardContent />
                             {/* Always-visible label instead of a hover overlay that hid the card's text. */}
-                            <span className="ml-auto self-center text-primary/80 group-hover:text-primary text-sm font-medium flex items-center gap-1 whitespace-nowrap">
-                                Verify <ExternalLink size={14} aria-hidden="true" />
+                            <span className="ml-auto self-center text-primary group-hover:underline text-sm font-medium flex items-center gap-1 whitespace-nowrap">
+                                Verify <ExternalLink size={14} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span>
                             </span>
                         </a>
                     )

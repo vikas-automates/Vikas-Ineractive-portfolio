@@ -15,7 +15,7 @@ export const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
-          <span className="inline-block py-1 px-3 rounded-full border border-white/10 bg-white/5 text-sm font-medium text-primary mb-6 backdrop-blur-md">
+          <span className="inline-block py-1 px-3 rounded-full border border-primary/40 bg-black/60 text-sm font-medium text-white mb-6 backdrop-blur-md">
             Senior QA Automation Analyst
           </span>
         </motion.div>
@@ -30,7 +30,7 @@ export const Hero = () => {
         </motion.h1>
 
         <motion.p
-          className="text-xl md:text-3xl text-text-secondary max-w-3xl mx-auto leading-relaxed font-light"
+          className="text-xl md:text-3xl text-gray-300 max-w-3xl mx-auto leading-relaxed font-light"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
