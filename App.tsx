@@ -3,7 +3,7 @@ import React from 'react';
 import { Hero } from './components/Hero';
 import { ExperienceLog } from './components/ExperienceLog';
 import { BentoGrid } from './components/BentoGrid';
-import { ProjectShowcase } from './components/ProjectShowcase';
+import { Projects } from './components/Projects';
 import { AIWorkflow } from './components/AIWorkflow';
 import { Certifications } from './components/Certifications';
 import { Footer } from './components/Footer';
@@ -74,7 +74,7 @@ const App = () => {
             >
               <h2 className="text-3xl md:text-5xl font-bold mb-4">Expertise & Highlights.</h2>
               <p className="text-xl text-text-secondary max-w-2xl">
-                Combining architectural vision with hands-on automation to accelerate delivery.
+                Hands-on test automation, CI/CD and AI tooling, with results I can point to.
               </p>
             </motion.div>
             <BentoGrid />
@@ -88,11 +88,11 @@ const App = () => {
               viewport={{ once: true }}
               className="mb-12"
             >
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">Automation Showcase.</h2>
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">Projects.</h2>
               <p className="text-xl text-text-secondary max-w-2xl mb-8">
-                Explore a live representation of a robust Playwright automation framework, featuring Page Object Model architecture, CI/CD integration, and Reporting.
+                Things I've built, with the code to back them up.
               </p>
-              <ProjectShowcase />
+              <Projects />
             </motion.div>
           </section>
 
@@ -104,9 +104,9 @@ const App = () => {
               viewport={{ once: true }}
               className="mb-12"
             >
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">AI-Native Delivery.</h2>
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">AI in My QA Workflow.</h2>
               <p className="text-xl text-text-secondary max-w-2xl">
-                Piloting an agent-orchestrated SDLC — from story breakdown to AI-assisted exploratory testing.
+                Where agents help, and where a person still signs off.
               </p>
             </motion.div>
             <AIWorkflow />
@@ -138,7 +138,7 @@ const App = () => {
             >
               <h2 className="text-3xl md:text-5xl font-bold mb-4">Professional Journey.</h2>
               <p className="text-xl text-text-secondary max-w-2xl">
-                A track record of leadership in QA Automation across Automotive, Financial, and Manufacturing sectors.
+                Eight years of QA across automotive, financial services and manufacturing.
               </p>
             </motion.div>
             <ExperienceLog />

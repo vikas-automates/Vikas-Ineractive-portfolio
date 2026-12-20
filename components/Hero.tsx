@@ -16,7 +16,7 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <span className="inline-block py-1 px-3 rounded-full border border-primary/40 bg-black/60 text-sm font-medium text-white mb-6 backdrop-blur-md">
-            Senior QA Automation Analyst
+            QA Automation Analyst · AI-Assisted Testing
           </span>
         </motion.div>
 
@@ -35,7 +35,7 @@ export const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          Architecting AI-native QA workflows — from agent-orchestrated delivery pipelines to scalable test automation.
+          I build test automation and the AI agent workflows around it, with a person checking every result.
         </motion.p>
         
         <motion.div

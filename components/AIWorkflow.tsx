@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Bot, Users, ShieldCheck, Search, GitMerge } from 'lucide-react';
+import { FileText, Bot, Users, ShieldCheck, Search, Bug } from 'lucide-react';
 
 interface Stage {
   title: string;
@@ -8,36 +8,38 @@ interface Stage {
   icon: React.ReactNode;
 }
 
+// Described at the level of general practice. No employer-internal programme
+// names, team make-up or internal process detail belongs here.
 const STAGES: Stage[] = [
   {
-    title: "Story Kickoff",
-    description: "The product owner breaks the story down with AI assistance. Architecture and test-strategy decisions were agreed up front for the whole pilot, before development ever started.",
+    title: "Test Design",
+    description: "AI drafts test scenarios from a story's acceptance criteria. I prune them, fill the gaps and decide what actually gets automated.",
     icon: <FileText size={20} />,
   },
   {
-    title: "Agent Orchestration",
-    description: "The developer hands the story to an orchestrator agent, which coordinates specialized agents to build the feature end-to-end — UI, API, and the accompanying unit, integration, and E2E tests.",
+    title: "Code Generation",
+    description: "Agents write the automation code: page objects, specs and test data, following the framework's existing patterns.",
     icon: <Bot size={20} />,
   },
   {
     title: "Human Review",
-    description: "A peer developer and I, as QA, review the resulting merge request — adding stable locators and selectors wherever the agent-generated tests need them.",
+    description: "I review agent-written tests like any pull request: are the assertions real, are the locators stable, does the test cover what the requirement says?",
     icon: <Users size={20} />,
   },
   {
     title: "CI Gate",
-    description: "Automated checks run pre-merge, then the change promotes to a shared QA environment.",
+    description: "Suites run automatically before merge, so nothing reaches the main branch on an agent's word alone.",
     icon: <ShieldCheck size={20} />,
   },
   {
     title: "AI-Assisted Exploratory Testing",
-    description: "Agent-driven functional testing runs against the story's acceptance criteria through a browser-automation MCP tool. Failures are manually verified, then a second reusable prompt drafts the bug ticket from the confirmed findings.",
+    description: "An agent drives the browser through an MCP tool against the acceptance criteria. I verify every failure by hand before it's reported.",
     icon: <Search size={20} />,
   },
   {
-    title: "Merge",
-    description: "Verified changes land in main, keeping automated suites in sync with the application.",
-    icon: <GitMerge size={20} />,
+    title: "Failure Triage",
+    description: "AI groups failures and suggests likely causes. Confirmed defects are drafted into bug tickets, and I check each one before it's filed.",
+    icon: <Bug size={20} />,
   },
 ];
 
@@ -46,7 +48,7 @@ export const AIWorkflow = () => {
     <div className="w-full">
       <div className="glass-panel rounded-3xl p-6 md:p-10 mb-10">
         <p className="text-lg text-text-secondary leading-relaxed max-w-3xl">
-          Earlier this year I joined a pilot at J.D. Power reimagining the SDLC around AI agents — a small cross-functional pod (product owner, designer, QA, two developers, one PM) rebuilding how a feature goes from story to production. Here's the workflow we landed on.
+          AI agents now take part in most of my testing work, from designing tests to triaging failures. The rule I hold to is that every step ends with a person checking the output. Here's how that works.
         </p>
       </div>
 

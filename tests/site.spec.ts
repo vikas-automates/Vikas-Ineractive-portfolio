@@ -12,9 +12,13 @@ test.describe('Portfolio', () => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Vikas Kumar/);
     await expect(page.getByRole('heading', { level: 1, name: 'Vikas Kumar' })).toBeVisible();
-    // Scroll to the bottom so lazy chunks (the skill chart) load under the CSP too.
+    // Scroll to the bottom so lazy-loaded images load under the CSP too.
     await page.getByRole('heading', { name: /Professional Journey/ }).scrollIntoViewIfNeeded();
-    await expect(page.locator('.recharts-responsive-container')).toBeAttached();
+    await page.getByRole('img', { name: /chat backend diagram/ }).scrollIntoViewIfNeeded();
+    await expect(page.getByRole('img', { name: /chat backend diagram/ })).toHaveJSProperty('complete', true);
+    expect(
+      await page.getByRole('img', { name: /chat backend diagram/ }).evaluate((img: HTMLImageElement) => img.naturalWidth),
+    ).toBeGreaterThan(0);
 
     expect(errors, `Console errors:\n${errors.join('\n')}`).toEqual([]);
   });
@@ -61,6 +65,27 @@ test.describe('Portfolio', () => {
     const linkedIn = page.getByRole('link', { name: 'LinkedIn' }).first();
     await expect(linkedIn).toHaveAttribute('href', 'https://www.linkedin.com/in/vikas-automates/');
     await expect(linkedIn).toHaveAttribute('rel', /noopener/);
+  });
+
+  test('projects link to real repositories', async ({ page }) => {
+    await page.goto('/');
+    const projects = page.locator('#projects');
+    await expect(projects.getByRole('heading', { name: 'Sketchpad MCP' })).toBeVisible();
+    const codeLinks = projects.getByRole('link', { name: /View code/ });
+    await expect(codeLinks).not.toHaveCount(0);
+    for (const href of await codeLinks.evaluateAll((els) => els.map((e) => e.getAttribute('href')))) {
+      expect(href).toMatch(/^https:\/\/github\.com\/vikas-automates\//);
+    }
+  });
+
+  test('never claims a title Vikas does not hold', async ({ page }) => {
+    // His title is QA Automation Analyst. Guard against "Senior" or "Lead"
+    // creeping back in through copy edits.
+    await page.goto('/');
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/\bSenior\b/i);
+    expect(text).not.toMatch(/\bLead (QA|a team)\b/i);
+    await expect(page).not.toHaveTitle(/Senior|Lead/);
   });
 
   test('has no horizontal scroll', async ({ page }) => {

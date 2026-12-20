@@ -9,12 +9,12 @@ Source for my personal portfolio site, published on GitHub Pages.
 | Area | Choice |
 |---|---|
 | UI | React 19, TypeScript, Tailwind CSS 3 |
-| Motion and charts | Framer Motion, Recharts (lazy-loaded) |
+| Motion | Framer Motion |
 | Build | Vite 6 |
 | Tests | Playwright (desktop and mobile Chromium) with axe-core accessibility checks |
 | Hosting | GitHub Pages via GitHub Actions |
 
-Content (experience, skills, certifications, achievements) lives in [`data.ts`](./data.ts), so most updates are a one-file change.
+Content (experience, projects, skills, certifications, achievements) lives in [`data.ts`](./data.ts), so most updates are a one-file change.
 
 ## Run locally
 

@@ -7,22 +7,29 @@ export interface Job {
   tech: string[];
 }
 
-export interface SkillCategory {
+export interface SkillGroup {
   name: string;
-  level: number; // 0-100
-  fullMark: number;
+  items: string[];
 }
 
 export interface Achievement {
   title: string;
   description: string;
-  icon?: string;
 }
 
 export interface Certification {
   name: string;
   issuer: string;
   url?: string;
+}
+
+export interface Project {
+  name: string;
+  summary: string;
+  highlights: string[];
+  tech: string[];
+  repoUrl: string;
+  image?: { src: string; alt: string };
 }
 
 export interface ResumeData {
@@ -33,7 +40,8 @@ export interface ResumeData {
     email: string;
     summary: string;
   };
-  skills: SkillCategory[];
+  skills: SkillGroup[];
+  projects: Project[];
   experience: Job[];
   education: {
     degree: string;
