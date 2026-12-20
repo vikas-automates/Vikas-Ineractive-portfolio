@@ -60,7 +60,7 @@ export const AIWorkflow = () => {
             transition={{ duration: 0.5, delay: idx * 0.08 }}
             className="relative pl-8 md:pl-12"
           >
-            <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-black" />
+            <div aria-hidden="true" className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-black" />
             <div className="glass-panel rounded-2xl p-6 flex gap-4 items-start">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
                 {stage.icon}

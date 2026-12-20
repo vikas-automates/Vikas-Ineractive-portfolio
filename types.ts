@@ -30,7 +30,6 @@ export interface ResumeData {
     name: string;
     role: string;
     location: string;
-    phone: string;
     email: string;
     summary: string;
   };

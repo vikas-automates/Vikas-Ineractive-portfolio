@@ -450,27 +450,31 @@ export const ProjectShowcase = () => {
       if (isFolder) {
         return (
           <div key={currentPath} className="ml-4">
-            <div 
-              className="flex items-center py-1 cursor-pointer hover:text-white text-text-secondary transition-colors"
+            <button
+              type="button"
+              aria-expanded={!!isExpanded}
+              className="w-full text-left flex items-center py-1 cursor-pointer hover:text-white text-text-secondary transition-colors"
               onClick={() => toggleFolder(key)}
             >
               {isExpanded ? <ChevronDown size={14} className="mr-1" /> : <ChevronRight size={14} className="mr-1" />}
               <Folder size={14} className="mr-2 text-primary" />
               <span className="text-sm">{key}</span>
-            </div>
+            </button>
             {isExpanded && renderTree(node[key], currentPath)}
           </div>
         );
       } else {
         return (
-          <div 
-            key={currentPath} 
-            className={`ml-8 flex items-center py-1 cursor-pointer transition-colors ${selectedFile === key ? 'text-primary bg-primary/10 rounded px-2 -ml-6' : 'text-text-secondary hover:text-white'}`}
+          <button
+            type="button"
+            key={currentPath}
+            aria-current={selectedFile === key ? 'true' : undefined}
+            className={`ml-8 text-left flex items-center py-1 cursor-pointer transition-colors ${selectedFile === key ? 'text-primary bg-primary/10 rounded px-2 -ml-6' : 'text-text-secondary hover:text-white'}`}
             onClick={() => handleFileClick(key, node[key])}
           >
             <FileIcon name={key} />
             <span className="text-sm">{key}</span>
-          </div>
+          </button>
         );
       }
     });
@@ -505,7 +509,8 @@ export const ProjectShowcase = () => {
             </div>
             <div className="flex items-center gap-3">
                 {/* Run Test Button */}
-              <button 
+              <button
+                type="button"
                 onClick={runTestSimulation}
                 disabled={isTestRunning}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded border transition-all ${
@@ -521,11 +526,17 @@ export const ProjectShowcase = () => {
           </div>
 
           {/* Editor Content */}
-          <div className="flex-1 overflow-auto p-4 font-mono text-sm leading-relaxed relative group bg-[#0d0d0d]">
+          {/* Focusable so keyboard users can scroll long files. */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={`Source of ${selectedFile}`}
+            className="flex-1 overflow-auto p-4 font-mono text-sm leading-relaxed relative group bg-[#0d0d0d]"
+          >
              <div className="text-gray-300 min-w-max">
                 {content.split('\n').map((line, i) => (
                      <div key={i} className="flex">
-                        <span className="text-right pr-4 select-none text-gray-700 w-8 flex-shrink-0 inline-block">{i + 1}</span>
+                        <span aria-hidden="true" className="text-right pr-4 select-none text-white/50 w-8 flex-shrink-0 inline-block">{i + 1}</span>
                         <span className="whitespace-pre">{line || ' '}</span>
                     </div>
                 ))}
@@ -540,14 +551,16 @@ export const ProjectShowcase = () => {
                         <Terminal size={12} className="text-white/60" />
                         <span className="text-xs uppercase font-medium text-white/60">Terminal</span>
                     </div>
-                    <button 
+                    <button
+                        type="button"
+                        aria-label="Close terminal"
                         onClick={() => setShowTerminal(false)}
-                        className="text-white/40 hover:text-white transition-colors"
+                        className="text-white/60 hover:text-white transition-colors"
                     >
-                        <X size={14} />
+                        <X size={14} aria-hidden="true" />
                     </button>
                 </div>
-                <div ref={terminalContainerRef} className="flex-1 p-4 overflow-y-auto font-mono text-sm">
+                <div ref={terminalContainerRef} role="log" aria-live="polite" tabIndex={0} aria-label="Test output" className="flex-1 p-4 overflow-y-auto font-mono text-sm">
                     {terminalLogs.map((log, idx) => (
                         <div key={idx} className={`mb-1 ${log.includes('passed') ? 'text-green-400' : 'text-gray-300'}`}>
                             {log.includes('✓') && <span className="text-green-500 mr-2">✓</span>}

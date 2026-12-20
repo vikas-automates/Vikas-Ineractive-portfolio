@@ -1,0 +1,85 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test.describe('Portfolio', () => {
+  test('loads with no console errors or CSP violations', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/');
+    await expect(page).toHaveTitle(/Vikas Kumar/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Vikas Kumar' })).toBeVisible();
+    // Scroll to the bottom so lazy chunks (the skill chart) load under the CSP too.
+    await page.getByRole('heading', { name: /Professional Journey/ }).scrollIntoViewIfNeeded();
+    await expect(page.locator('.recharts-responsive-container')).toBeAttached();
+
+    expect(errors, `Console errors:\n${errors.join('\n')}`).toEqual([]);
+  });
+
+  test('ships a Content-Security-Policy', async ({ page }) => {
+    await page.goto('/');
+    const csp = await page
+      .locator('meta[http-equiv="Content-Security-Policy"]')
+      .getAttribute('content');
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+  });
+
+  test('main nav links move to their sections', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+
+    await nav.getByRole('link', { name: 'Projects' }).click();
+    await expect(page.locator('#projects')).toBeInViewport();
+
+    await nav.getByRole('link', { name: 'AI Workflow' }).click();
+    await expect(page.locator('#ai-workflow')).toBeInViewport();
+
+    if (!isMobile) {
+      await nav.getByRole('link', { name: 'Experience' }).click();
+      await expect(page.locator('#experience')).toBeInViewport();
+    }
+  });
+
+  test('skip link is the first tab stop and jumps to main content', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Keyboard navigation is a desktop concern');
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#main$/);
+  });
+
+  test('contact and profile links point where they should', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', /^mailto:/);
+    const linkedIn = page.getByRole('link', { name: 'LinkedIn' }).first();
+    await expect(linkedIn).toHaveAttribute('href', 'https://www.linkedin.com/in/vikas-automates/');
+    await expect(linkedIn).toHaveAttribute('rel', /noopener/);
+  });
+
+  test('has no horizontal scroll', async ({ page }) => {
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('has no serious or critical accessibility violations (WCAG 2.1 AA)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    const blocking = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(
+      blocking.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+    ).toEqual([]);
+  });
+});

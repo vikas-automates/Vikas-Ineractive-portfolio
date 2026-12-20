@@ -5,7 +5,6 @@ export const RESUME: ResumeData = {
     name: "VIKAS KUMAR",
     role: "Senior QA Automation Analyst | DevOps & CI/CD Specialist",
     location: "London, ON (Open to Remote)",
-    phone: "+1 226-978-9697",
     email: "vkvikaskumar447@gmail.com",
     summary: "Senior QA Automation Analyst with 8 years of experience architecting scalable test automation frameworks and implementing DevOps-enabled CI/CD pipelines. Proven track record of improving team efficiency by 35% and reducing regression testing cycles by 60%. Expert in Playwright, Selenium, Cucumber BDD, GitLab CI, Docker, and AWS. Currently expanding expertise in DevOps engineering and AI-augmented testing."
   },

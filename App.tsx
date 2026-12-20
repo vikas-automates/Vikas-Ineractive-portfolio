@@ -7,7 +7,7 @@ import { ProjectShowcase } from './components/ProjectShowcase';
 import { AIWorkflow } from './components/AIWorkflow';
 import { Certifications } from './components/Certifications';
 import { Footer } from './components/Footer';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 
 const App = () => {
   const { scrollYProgress } = useScroll();
@@ -18,30 +18,37 @@ const App = () => {
   });
 
   return (
+    // reducedMotion="user" honours the visitor's OS "reduce motion" setting.
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen w-full bg-background text-text selection:bg-primary selection:text-white overflow-x-hidden">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-full"
+      >
+        Skip to content
+      </a>
+
       {/* Progress Bar */}
       <motion.div
+        aria-hidden="true"
         className="fixed top-0 left-0 right-0 h-1 bg-primary origin-left z-50"
         style={{ scaleX }}
       />
 
       {/* Navigation (Simple Sticky) */}
-      <nav className="fixed top-0 w-full z-40 glass-panel border-b-0 border-white/10">
+      <nav aria-label="Main" className="fixed top-0 w-full z-40 glass-panel border-b-0 border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="font-semibold text-lg tracking-tight">Vikas Kumar</div>
-          <div className="flex gap-6 items-center">
-            <button
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth'})}
-                className="text-sm font-medium text-text-secondary hover:text-white transition-colors"
-            >
+          <div className="flex gap-4 sm:gap-6 items-center">
+            <a href="#projects" className="text-sm font-medium text-text-secondary hover:text-white transition-colors">
                 Projects
-            </button>
-            <button
-                onClick={() => document.getElementById('ai-workflow')?.scrollIntoView({ behavior: 'smooth'})}
-                className="text-sm font-medium text-text-secondary hover:text-white transition-colors"
-            >
+            </a>
+            <a href="#ai-workflow" className="text-sm font-medium text-text-secondary hover:text-white transition-colors">
                 AI Workflow
-            </button>
+            </a>
+            <a href="#experience" className="hidden sm:inline text-sm font-medium text-text-secondary hover:text-white transition-colors">
+                Experience
+            </a>
             <a
                 href="mailto:vkvikaskumar447@gmail.com"
                 className="text-sm font-medium text-text-secondary hover:text-white transition-colors"
@@ -52,7 +59,7 @@ const App = () => {
         </div>
       </nav>
 
-      <main className="relative z-10 w-full">
+      <main id="main" tabIndex={-1} className="relative z-10 w-full focus:outline-none">
         <Hero />
         
         <div className="max-w-6xl mx-auto px-6 py-24 space-y-32">
@@ -142,6 +149,7 @@ const App = () => {
 
       <Footer />
     </div>
+    </MotionConfig>
   );
 };
 

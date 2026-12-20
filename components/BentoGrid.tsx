@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { RESUME } from '../data';
-import { SkillRadar } from './SkillRadar';
 import { motion } from 'framer-motion';
 import { Cpu, Zap, Layers, GitBranch, Database, Award } from 'lucide-react';
+
+// The chart library is the largest dependency; load it after first paint.
+const SkillRadar = lazy(() => import('./SkillRadar').then((m) => ({ default: m.SkillRadar })));
 
 const icons = {
     "Efficiency Boost": <Zap size={24} className="text-yellow-400" />,
@@ -27,7 +29,9 @@ export const BentoGrid = () => {
                 Expertise balanced between core automation frameworks, modern DevOps practices, and emerging AI technologies.
             </p>
             <div className="flex-1 min-h-[300px]">
-                <SkillRadar />
+                <Suspense fallback={<div className="w-full h-full min-h-[300px]" aria-hidden="true" />}>
+                    <SkillRadar />
+                </Suspense>
             </div>
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-all duration-500" />
@@ -59,19 +63,21 @@ export const BentoGrid = () => {
       {RESUME.achievements.map((ach, idx) => (
         <motion.div 
             key={idx}
-            className="glass-panel rounded-3xl p-6 flex flex-col justify-between group overflow-hidden"
+            className="relative glass-panel rounded-3xl p-6 flex flex-col justify-between group overflow-hidden"
             whileHover={{ y: -5 }}
             transition={{ duration: 0.3 }}
         >
-             <div className="absolute top-0 right-0 p-6 opacity-50 group-hover:opacity-100 transition-opacity">
+             <div aria-hidden="true" className="absolute top-0 right-0 p-6 opacity-50 group-hover:opacity-100 transition-opacity">
                 {icons[ach.title as keyof typeof icons] || <Award />}
              </div>
              <div className="mt-8">
                  <h4 className="text-3xl font-bold text-white mb-2 tracking-tight">
-                    {ach.description.match(/\d+%|3X/) ? ach.description.match(/\d+%|3X/)?.[0] : "Key"}
+                    {/* Pull the headline figure ("35%", "3X", "200+") out of the description. */}
+                    {ach.description.match(/\d+(?:%|X|\+)/i)?.[0] ?? "Key"}
                  </h4>
                  <div className="text-sm font-medium text-text-secondary uppercase tracking-wider">{ach.title}</div>
-                 <p className="text-sm text-text-secondary mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                 {/* Always visible: hover-only text is invisible on touch screens and to keyboard users. */}
+                 <p className="text-sm text-text-secondary mt-2">
                     {ach.description}
                  </p>
              </div>

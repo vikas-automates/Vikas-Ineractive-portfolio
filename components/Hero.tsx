@@ -4,10 +4,10 @@ import { ChevronDown } from 'lucide-react';
 
 export const Hero = () => {
   return (
-    <div className="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden">
+    <div className="relative min-h-screen w-full flex flex-col justify-center items-center overflow-hidden">
       
       {/* Background Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] pointer-events-none opacity-50 animate-pulse" />
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] max-w-full bg-primary/20 rounded-full blur-[120px] pointer-events-none opacity-50 animate-pulse" />
 
       <div className="max-w-5xl mx-auto px-6 text-center z-10">
         <motion.div
@@ -44,12 +44,12 @@ export const Hero = () => {
              transition={{ duration: 1, delay: 0.8 }}
              className="mt-12 flex justify-center gap-4"
         >
-            <button 
-                onClick={() => document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth'})}
+            <a
+                href="#highlights"
                 className="bg-white text-black hover:bg-gray-200 px-8 py-3 rounded-full font-medium transition-all transform hover:scale-105"
             >
                 View Work
-            </button>
+            </a>
              <a
                 href="https://www.linkedin.com/in/vikas-automates/"
                 target="_blank"
@@ -61,16 +61,15 @@ export const Hero = () => {
         </motion.div>
       </div>
 
-      <motion.button
-        type="button"
-        onClick={() => document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth' })}
+      <motion.a
+        href="#highlights"
         aria-label="Scroll to next section"
         className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/30 hover:text-white/60 transition-colors cursor-pointer"
         animate={{ y: [0, 10, 0] }}
         transition={{ repeat: Infinity, duration: 2 }}
       >
-        <ChevronDown size={32} />
-      </motion.button>
+        <ChevronDown size={32} aria-hidden="true" />
+      </motion.a>
     </div>
   );
 };
